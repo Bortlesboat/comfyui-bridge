@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "name": "AestheticVault — RealVisXL V5.0 Lightning",
+    "description": "Fast photorealistic people/portraits. 4-6 steps, ~5 seconds per image.",
+    "model": "realvisxlV50_v50LightningBakedvae.safetensors",
+    "best_for": ["people", "portraits", "lifestyle with humans", "relationships vertical", "rapid iteration"],
+    "settings": {
+      "cfg": 1.5,
+      "sampler": "dpmpp_sde",
+      "scheduler": "karras",
+      "steps": 6,
+      "resolution": "832x1216 (portrait) or 1024x1024"
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 1.5,
+      "denoise": 1.0,
+      "latent_image": ["5", 0],
+      "model": ["4", 0],
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "sampler_name": "dpmpp_sde",
+      "scheduler": "karras",
+      "seed": -1,
+      "steps": 6
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "realvisxlV50_v50LightningBakedvae.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 1216,
+      "width": 832
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": ""
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "(worst quality, low quality, illustration, 3d, 2d, painting, cartoons, sketch), text, watermark, logo, blurry, deformed, open mouth"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "AV_RealVis",
+      "images": ["8", 0]
+    }
+  }
+}

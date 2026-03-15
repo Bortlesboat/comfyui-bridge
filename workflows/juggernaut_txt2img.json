@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "name": "AestheticVault — Juggernaut XL Ragnarok txt2img",
+    "description": "Primary workflow for wealth/architecture/luxury content. SDXL photorealism.",
+    "model": "juggernautXL_ragnarok.safetensors",
+    "best_for": ["architecture", "luxury interiors", "landscapes", "vehicles", "textures"],
+    "settings": {
+      "cfg": 3.0,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "resolution": "832x1216 (portrait) or 1216x832 (landscape)"
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 3.0,
+      "denoise": 1.0,
+      "latent_image": ["5", 0],
+      "model": ["4", 0],
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "seed": -1,
+      "steps": 30
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "juggernautXL_ragnarok.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 1216,
+      "width": 832
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": ""
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "(worst quality, low quality, illustration, 3d, 2d, painting, cartoons, sketch), text, watermark, logo, blurry, deformed, oversaturated, neon colors, cgi, 3d render"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "AV_Juggernaut",
+      "images": ["8", 0]
+    }
+  }
+}

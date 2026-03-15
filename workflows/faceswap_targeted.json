@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "name": "Targeted Faceswap — ReActor inswapper_128 + CodeFormer",
+    "description": "Swap source face onto a specific face in a multi-face target image using ReActor. Use input_faces_index to select which face in the target to replace.",
+    "model": "inswapper_128",
+    "best_for": ["targeted face swap", "multi-face replacement", "group photo face swap"]
+  },
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "source_face.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "target_image.png"
+    }
+  },
+  "3": {
+    "class_type": "ReActorFaceSwap",
+    "inputs": {
+      "enabled": true,
+      "input_image": ["2", 0],
+      "source_image": ["1", 0],
+      "swap_model": "inswapper_128.onnx",
+      "facedetection": "retinaface_resnet50",
+      "face_restore_model": "codeformer-v0.1.0.pth",
+      "face_restore_visibility": 0.85,
+      "codeformer_weight": 0.7,
+      "detect_gender_input": "no",
+      "detect_gender_source": "no",
+      "input_faces_index": "0",
+      "source_faces_index": "0",
+      "console_log_level": 1,
+      "face_boost": ["5", 0]
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "AV_Faceswap_Targeted",
+      "images": ["3", 0]
+    }
+  },
+  "5": {
+    "class_type": "ReActorFaceBoost",
+    "inputs": {
+      "enabled": true,
+      "boost_model": "codeformer-v0.1.0.pth",
+      "interpolation": "Bicubic",
+      "visibility": 1.0,
+      "codeformer_weight": 0.7,
+      "restore_with_main_after": true
+    }
+  }
+}

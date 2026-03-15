@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "name": "AestheticVault — Juggernaut XL Ragnarok img2img",
+    "description": "Image-to-image workflow. Loads input image, encodes to latent, denoises with prompt.",
+    "model": "juggernautXL_ragnarok.safetensors",
+    "best_for": ["style transfer", "image modification", "scene editing"],
+    "settings": {
+      "cfg": 3.0,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "steps": 30,
+      "denoise": 0.40
+    }
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 3.0,
+      "denoise": 0.40,
+      "latent_image": ["52", 0],
+      "model": ["4", 0],
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "seed": -1,
+      "steps": 30
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "juggernautXL_ragnarok.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": ""
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "(worst quality, low quality, illustration, 3d, 2d, painting, cartoons, sketch), text, watermark, logo, blurry, deformed, oversaturated, neon colors, cgi, 3d render"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "AV_Juggernaut_i2i",
+      "images": ["8", 0]
+    }
+  },
+  "50": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    }
+  },
+  "51": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": ["50", 0],
+      "width": 1024,
+      "height": 1024,
+      "upscale_method": "bilinear",
+      "crop": "center"
+    }
+  },
+  "52": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": ["51", 0],
+      "vae": ["4", 2]
+    }
+  }
+}

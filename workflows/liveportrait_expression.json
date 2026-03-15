@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "name": "LivePortrait Expression Editor",
+    "description": "Animate facial expressions on any portrait photo. Adjust smile, blink, wink, eyebrows, mouth, head rotation, and pupil direction.",
+    "model": "LivePortrait (auto-downloads ~635MB on first run)",
+    "best_for": ["expression editing", "face animation", "meme faces", "portrait manipulation"]
+  },
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "portrait.png"
+    }
+  },
+  "2": {
+    "class_type": "ExpressionEditor",
+    "inputs": {
+      "src_image": ["1", 0],
+      "rotate_pitch": 0,
+      "rotate_yaw": 0,
+      "rotate_roll": 0,
+      "blink": 0,
+      "eyebrow": 0,
+      "wink": 0,
+      "pupil_x": 0,
+      "pupil_y": 0,
+      "aaa": 0,
+      "eee": 0,
+      "woo": 0,
+      "smile": 0,
+      "src_ratio": 1,
+      "sample_ratio": 1,
+      "sample_parts": "OnlyExpression",
+      "crop_factor": 1.7
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "AV_LivePortrait",
+      "images": ["2", 0]
+    }
+  }
+}

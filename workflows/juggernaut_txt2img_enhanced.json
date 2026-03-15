@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "name": "AestheticVault — Juggernaut XL Ragnarok txt2img + FaceDetailer + 4x-UltraSharp",
+    "description": "Enhanced variant: standard Juggernaut pipeline plus FaceDetailer for face refinement and 4x-UltraSharp upscale (net 2x resolution). Safe for non-portrait subjects — FaceDetailer is a no-op when no faces detected.",
+    "model": "juggernautXL_ragnarok.safetensors",
+    "best_for": ["enhanced portraits", "high-res architecture", "luxury content", "A/B testing"],
+    "adds": "~30s over base workflow"
+  },
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 3.0,
+      "denoise": 1.0,
+      "latent_image": ["5", 0],
+      "model": ["4", 0],
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "seed": -1,
+      "steps": 30
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "juggernautXL_ragnarok.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 1216,
+      "width": 832
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": ""
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "(worst quality, low quality, illustration, 3d, 2d, painting, cartoons, sketch), text, watermark, logo, blurry, deformed, oversaturated, neon colors, cgi, 3d render"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "20": {
+    "class_type": "UltralyticsDetectorProvider",
+    "inputs": {
+      "model_name": "bbox/face_yolov8m.pt"
+    }
+  },
+  "21": {
+    "class_type": "SAMLoader",
+    "inputs": {
+      "model_name": "sam_vit_b_01ec64.pth",
+      "device_mode": "AUTO"
+    }
+  },
+  "22": {
+    "class_type": "FaceDetailer",
+    "inputs": {
+      "image": ["8", 0],
+      "model": ["4", 0],
+      "clip": ["4", 1],
+      "vae": ["4", 2],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "bbox_detector": ["20", 0],
+      "sam_model_opt": ["21", 0],
+      "guide_size": 384,
+      "guide_size_for": true,
+      "max_size": 1024,
+      "seed": -1,
+      "steps": 20,
+      "cfg": 3.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.4,
+      "feather": 5,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "bbox_threshold": 0.5,
+      "bbox_dilation": 10,
+      "bbox_crop_factor": 3.0,
+      "sam_detection_hint": "center-1",
+      "sam_dilation": 0,
+      "sam_threshold": 0.93,
+      "sam_bbox_expansion": 0,
+      "sam_mask_hint_threshold": 0.7,
+      "sam_mask_hint_use_negative": "False",
+      "drop_size": 10,
+      "wildcard": "",
+      "cycle": 1
+    }
+  },
+  "30": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "4x-UltraSharp.pth"
+    }
+  },
+  "31": {
+    "class_type": "ImageUpscaleWithModel",
+    "inputs": {
+      "upscale_model": ["30", 0],
+      "image": ["22", 0]
+    }
+  },
+  "32": {
+    "class_type": "ImageScaleBy",
+    "inputs": {
+      "image": ["31", 0],
+      "upscale_method": "bicubic",
+      "scale_by": 0.5
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "AV_Juggernaut_Enhanced",
+      "images": ["32", 0]
+    }
+  }
+}
