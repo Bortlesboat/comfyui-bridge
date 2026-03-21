@@ -1,5 +1,8 @@
 # comfyui-bridge
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+
 A FastAPI bridge server + [OpenClaw](https://openclaw.ai) skill that connects your self-hosted [ComfyUI](https://github.com/comfyanonymous/ComfyUI) instance to any chat channel. Generate images, faceswap, animate expressions, transfer styles, and edit photos — all from a chat message, on your own hardware.
 
 ```
@@ -215,6 +218,17 @@ See `docs/WORKFLOWS.md` for documentation on all 12 ComfyUI workflow JSON files 
 - Tested on macOS (Mac Mini + Windows desktop with RTX 3060). Linux should work but hasn't been tested end-to-end.
 - The queue daemon's auto-delivery uses `imsg` (macOS iMessage CLI). Adapt `send_imessage()` in `queue_processor.py` for other channels.
 - HEIC inputs are auto-converted via `sips` (macOS only). On Linux, install `imagemagick` and swap the conversion call.
+
+---
+
+## Contributing
+
+Pull requests welcome. Please open an issue first to discuss major changes.
+
+1. Fork the repo
+2. Create your feature branch
+3. Run tests: `pytest`
+4. Submit a PR
 
 ---
 
