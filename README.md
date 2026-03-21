@@ -232,6 +232,11 @@ Pull requests welcome. Please open an issue first to discuss major changes.
 
 ---
 
+## Related Projects
+
+- [bitcoin-mcp](https://github.com/Bortlesboat/bitcoin-mcp) — Bitcoin MCP server for AI agents
+- [Satoshi API](https://github.com/Bortlesboat/bitcoin-api) — Bitcoin fee intelligence API
+
 ## License
 
 MIT — see `LICENSE`.
