@@ -9,7 +9,9 @@ A FastAPI bridge server + [OpenClaw](https://openclaw.ai) skill that connects yo
 Chat message → OpenClaw bot → Bridge server → ComfyUI → image delivered back to chat
 ```
 
-No cloud image APIs. No content filtering. Your GPU, your models, your data.
+No cloud image APIs. Runs entirely on your own GPU, models and data.
+
+Responsible use: only process images of people who have consented.
 
 ---
 
@@ -110,7 +112,7 @@ To run as a background service, use a systemd unit (Linux) or a startup script (
 Copy the `skill/` directory into your OpenClaw skills folder:
 
 ```bash
-cp -r skill/ ~/moltbot/skills/comfyui-bridge/
+cp -r skill/ ~/.openclaw/skills/comfyui-bridge/
 ```
 
 Set the bridge URL in your OpenClaw machine's environment:
@@ -227,7 +229,7 @@ Pull requests welcome. Please open an issue first to discuss major changes.
 
 1. Fork the repo
 2. Create your feature branch
-3. Run tests: `pytest`
+3. Describe in the PR how you tested it (ComfyUI version, GPU, which mode)
 4. Submit a PR
 
 ---
